@@ -13,14 +13,7 @@ class Aiprintguard < Formula
   depends_on xcode: ["15.0", :build]
 
   def install
-    brew_env = {
-      "HOME" => buildpath.to_s,
-      "XDG_CACHE_HOME" => (buildpath/"cache").to_s,
-      "CLANG_MODULE_CACHE_PATH" => (buildpath/"clang-module-cache").to_s,
-      "SWIFT_PACKAGE_CACHE_PATH" => (buildpath/".swiftpm-cache").to_s
-    }
-    (buildpath/"cache").mkpath
-    system brew_env, "/bin/zsh", "./Scripts/build-app.sh"
+    system "/bin/zsh", "./Scripts/build-app.sh"
 
     libexec.install "dist/aiprintguard-cli"
     libexec.install "dist/AIPrintGuard_AIPrintGuardEngine.bundle"
